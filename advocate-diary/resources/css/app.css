@@ -1,0 +1,162 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+    --background: #f7f1e3;
+    --foreground: #1b2430;
+    --card: #fffbf4;
+    --card-foreground: #1b2430;
+    --popover: #fffbf4;
+    --popover-foreground: #1b2430;
+    --primary: #0b1f3a;
+    --primary-foreground: #f7f1e3;
+    --secondary: #efe4cc;
+    --secondary-foreground: #0b1f3a;
+    --muted: #efe6d4;
+    --muted-foreground: #5c6b7a;
+    --accent: #c9a227;
+    --accent-foreground: #0b1f3a;
+    --destructive: #b42318;
+    --destructive-foreground: #fffbf4;
+    --border: #e0d3b8;
+    --input: #e0d3b8;
+    --ring: #c9a227;
+    --chart-1: #0b1f3a;
+    --chart-2: #c9a227;
+    --chart-3: #16345c;
+    --chart-4: #1f7a4d;
+    --chart-5: #b42318;
+    --radius: 0.85rem;
+    --sidebar: #0b1f3a;
+    --sidebar-foreground: #f7f1e3;
+    --sidebar-primary: #c9a227;
+    --sidebar-primary-foreground: #0b1f3a;
+    --sidebar-accent: #16345c;
+    --sidebar-accent-foreground: #f7f1e3;
+    --sidebar-border: #16345c;
+    --sidebar-ring: #c9a227;
+}
+
+.dark {
+    --background: #071526;
+    --foreground: #f7f1e3;
+    --card: #0b1f3a;
+    --card-foreground: #f7f1e3;
+    --popover: #0b1f3a;
+    --popover-foreground: #f7f1e3;
+    --primary: #c9a227;
+    --primary-foreground: #071526;
+    --secondary: #16345c;
+    --secondary-foreground: #f7f1e3;
+    --muted: #16345c;
+    --muted-foreground: #d7c89a;
+    --accent: #e8d48b;
+    --accent-foreground: #071526;
+    --destructive: #ffb4ab;
+    --destructive-foreground: #071526;
+    --border: #16345c;
+    --input: #16345c;
+    --ring: #c9a227;
+    --chart-1: #c9a227;
+    --chart-2: #e8d48b;
+    --chart-3: #8fb4e8;
+    --chart-4: #7dcea0;
+    --chart-5: #ffb4ab;
+    --sidebar: #071526;
+    --sidebar-foreground: #f7f1e3;
+    --sidebar-primary: #c9a227;
+    --sidebar-primary-foreground: #071526;
+    --sidebar-accent: #16345c;
+    --sidebar-accent-foreground: #f7f1e3;
+    --sidebar-border: #16345c;
+    --sidebar-ring: #c9a227;
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+@layer components {
+    .diary-panel {
+        @apply rounded-2xl border border-border bg-card p-4 shadow-sm;
+    }
+
+    .diary-stat {
+        @apply rounded-2xl bg-primary p-4 text-primary-foreground shadow-sm transition hover:opacity-95;
+    }
+
+    .diary-kicker {
+        @apply text-xs font-semibold tracking-[0.18em] text-accent uppercase;
+    }
+
+    .chamber-shell {
+        background-color: #0b1f3a;
+        color: #f7f1e3;
+    }
+}
